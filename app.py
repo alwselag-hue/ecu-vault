@@ -8,3 +8,4 @@ def home():
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=10000)
+<a href="https://wa.me/249963395439?text=مرحبا%20ECU%20VAULT%20عايز%20استفسر%20عن%20قطعة%20غيار" target="_blank" style="position:fixed;bottom:20px;left:20px;background:#25D366;color:white;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;text-decoration:none;box-shadow:0 4px 15px rgba(0,0,0,0.4);z-index:999;">💬</a>
