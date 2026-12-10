@@ -1,11 +1,71 @@
-from flask import Flask
-app = Flask(__name__)
+<div style="padding:20px;">
+<h2 style="text-align:center;">🔧 كل تعديلات ملفات ECU</h2>
+<p style="text-align:center;color:#666;">اختار التعديل العايزو واضغط اطلب واتساب</p>
 
-@app.route('/')
-def home():
-    html = "<!DOCTYPE html><html lang='ar' dir='rtl'><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width, initial-scale=1.0'><title>ECU VAULT</title><style>*{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif}body{background:#0a0a0f;color:white}header{background:linear-gradient(135deg,#7c3aed,#db2777);padding:25px 20px;text-align:center}header h1{font-size:32px;letter-spacing:3px}.search{padding:20px;max-width:800px;margin:0 auto}.search input{width:100%;padding:15px;border-radius:12px;border:none;background:#1e1e28;color:white;font-size:16px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;padding:0 20px 30px;max-width:800px;margin:0 auto}.card{background:#1a1a24;border-radius:16px;padding:20px;text-align:center;border:1px solid #2a2a3a}.card .icon{font-size:40px}.card button{margin-top:12px;background:#7c3aed;color:white;border:none;padding:10px 20px;border-radius:10px;width:100%;font-weight:bold}.banner{background:#1a1a24;margin:0 20px 20px;padding:20px;border-radius:16px;text-align:center;border:1px solid #7c3aed}footer{text-align:center;padding:20px;color:#666;font-size:13px}</style></head><body><header><h1>ECU VAULT</h1><p>متجرك الاول لقطع غيار السيارات</p></header><div class='search'><input placeholder='ابحث عن قطعة غيار...'></div><div class='banner'><h2>عروض اليوم - خصم 20%</h2><p>على جميع كمبيوترات السيارات</p></div><div class='grid'><div class='card'><div class='icon'>🧠</div><h3>كمبيوتر محرك</h3><p>ECU Engine</p><button>عرض المنتجات</button></div><div class='card'><div class='icon'>⚙️</div><h3>كمبيوتر قير</h3><p>TCU Gearbox</p><button>عرض المنتجات</button></div><div class='card'><div class='icon'>🔑</div><h3>مفاتيح وريموت</h3><p>Keys</p><button>عرض المنتجات</button></div><div class='card'><div class='icon'>💡</div><h3>حساسات</h3><p>Sensors</p><button>عرض المنتجات</button></div></div><footer>ECU VAULT 2026 - جميع الحقوق محفوظة</footer></body></html>"
-    return html
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;margin-top:20px;">
 
-if __name__ == '__main__':
-    app.run(host='0.0.0.0', port=10000)
-<a href="https://wa.me/249963395439?text=مرحبا%20ECU%20VAULT%20عايز%20استفسر%20عن%20قطعة%20غيار" target="_blank" style="position:fixed;bottom:20px;left:20px;background:#25D366;color:white;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;text-decoration:none;box-shadow:0 4px 15px rgba(0,0,0,0.4);z-index:999;">💬</a>
+<div style="background:white;border-radius:15px;padding:15px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,0.1);">
+<h3>📁 إيمو أوف Immo Off</h3>
+<p>إلغاء نظام الحماية - تشغيل بدون مفتاح مشفر</p>
+<p style="color:#7c3aed;font-weight:bold;">السعر في الواتساب</p>
+<a href="https://wa.me/249963395439?text=عايز%20ملف%20ايمو%20اوف" style="background:#25D366;color:white;padding:10px 20px;border-radius:10px;text-decoration:none;display:inline-block;">اطلب واتساب 💬</a>
+</div>
+
+<div style="background:white;border-radius:15px;padding:15px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,0.1);">
+<h3>📁 DPF Off</h3>
+<p>إلغاء فلتر الديزل - حل مشكلة انسداد DPF</p>
+<p style="color:#7c3aed;font-weight:bold;">السعر في الواتساب</p>
+<a href="https://wa.me/249963395439?text=عايز%20ملف%20DPF%20Off" style="background:#25D366;color:white;padding:10px 20px;border-radius:10px;text-decoration:none;display:inline-block;">اطلب واتساب 💬</a>
+</div>
+
+<div style="background:white;border-radius:15px;padding:15px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,0.1);">
+<h3>📁 EGR Off</h3>
+<p>إلغاء صمام EGR - تحسين الأداء</p>
+<p style="color:#7c3aed;font-weight:bold;">السعر في الواتساب</p>
+<a href="https://wa.me/249963395439?text=عايز%20ملف%20EGR%20Off" style="background:#25D366;color:white;padding:10px 20px;border-radius:10px;text-decoration:none;display:inline-block;">اطلب واتساب 💬</a>
+</div>
+
+<div style="background:white;border-radius:15px;padding:15px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,0.1);">
+<h3>📁 AdBlue Off</h3>
+<p>إلغاء نظام اليوريا AdBlue</p>
+<p style="color:#7c3aed;font-weight:bold;">السعر في الواتساب</p>
+<a href="https://wa.me/249963395439?text=عايز%20ملف%20AdBlue%20Off" style="background:#25D366;color:white;padding:10px 20px;border-radius:10px;text-decoration:none;display:inline-block;">اطلب واتساب 💬</a>
+</div>
+
+<div style="background:white;border-radius:15px;padding:15px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,0.1);">
+<h3>📁 DTC Off</h3>
+<p>مسح أكواد الأعطال نهائياً</p>
+<p style="color:#7c3aed;font-weight:bold;">السعر في الواتساب</p>
+<a href="https://wa.me/249963395439?text=عايز%20ملف%20DTC%20Off" style="background:#25D366;color:white;padding:10px 20px;border-radius:10px;text-decoration:none;display:inline-block;">اطلب واتساب 💬</a>
+</div>
+
+<div style="background:white;border-radius:15px;padding:15px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,0.1);">
+<h3>📁 Lambda / O2 Off</h3>
+<p>إلغاء حساس الشكمان الثاني</p>
+<p style="color:#7c3aed;font-weight:bold;">السعر في الواتساب</p>
+<a href="https://wa.me/249963395439?text=عايز%20ملف%20Lambda%20Off" style="background:#25D366;color:white;padding:10px 20px;border-radius:10px;text-decoration:none;display:inline-block;">اطلب واتساب 💬</a>
+</div>
+
+<div style="background:white;border-radius:15px;padding:15px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,0.1);">
+<h3>📁 Stage 1 - زيادة قوة</h3>
+<p>زيادة العزم والقوة - سوفتوير رياضي</p>
+<p style="color:#7c3aed;font-weight:bold;">السعر في الواتساب</p>
+<a href="https://wa.me/249963395439?text=عايز%20ملف%20Stage%201" style="background:#25D366;color:white;padding:10px 20px;border-radius:10px;text-decoration:none;display:inline-block;">اطلب واتساب 💬</a>
+</div>
+
+<div style="background:white;border-radius:15px;padding:15px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,0.1);">
+<h3>📁 سوفتوير أصلي Original</h3>
+<p>إرجاع الملف الأصلي للوكالة</p>
+<p style="color:#7c3aed;font-weight:bold;">السعر في الواتساب</p>
+<a href="https://wa.me/249963395439?text=عايز%20ملف%20سوفتوير%20اصلي" style="background:#25D366;color:white;padding:10px 20px;border-radius:10px;text-decoration:none;display:inline-block;">اطلب واتساب 💬</a>
+</div>
+
+<div style="background:white;border-radius:15px;padding:15px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,0.1);">
+<h3>📁 Speed Limit Off</h3>
+<p>إلغاء محدد السرعة</p>
+<p style="color:#7c3aed;font-weight:bold;">السعر في الواتساب</p>
+<a href="https://wa.me/249963395439?text=عايز%20ملف%20Speed%20Limit%20Off" style="background:#25D366;color:white;padding:10px 20px;border-radius:10px;text-decoration:none;display:inline-block;">اطلب واتساب 💬</a>
+</div>
+
+</div>
+</div>
