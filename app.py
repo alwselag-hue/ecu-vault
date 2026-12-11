@@ -1,7 +1,34 @@
-from flask import Flask, jsonify, Response
+from flask import Flask, jsonify, Response, request
+import os, time
 app = Flask(__name__)
 
 LOGO = "https://i.ibb.co/PZ1ZPN9r/IMG-20261211-WA5208.jpg"
+ADMIN_PASSWORD = "Yazn2026"
+
+# --- عداد الزوار ---
+COUNTER_FILE = "counter.txt"
+if not os.path.exists(COUNTER_FILE):
+    open(COUNTER_FILE, "w").write("0")
+
+def get_visitors():
+    try:
+        with open(COUNTER_FILE, "r") as f:
+            count = int(f.read().strip() or "0")
+    except:
+        count = 0
+    count += 1
+    with open(COUNTER_FILE, "w") as f:
+        f.write(str(count))
+    return count
+
+# --- المتواجدين الان ---
+online_users = {}
+def get_online():
+    now = time.time()
+    for ip in list(online_users.keys()):
+        if now - online_users[ip] > 120:
+            del online_users[ip]
+    return len(online_users)
 
 @app.route('/manifest.json')
 def manifest():
@@ -20,8 +47,36 @@ def sw():
     js = "self.addEventListener('install', e=>{self.skipWaiting()});"
     return Response(js, mimetype='application/javascript')
 
+@app.route('/admin')
+def admin():
+    password = request.args.get('pass')
+    if password != ADMIN_PASSWORD:
+        return "<h1 style='text-align:center;font-family:sans-serif;padding:50px;'>⛔ ممنوع - اكتب كلمة السر</h1>"
+    now = get_online()
+    try:
+        with open(COUNTER_FILE, "r") as f:
+            total = f.read()
+    except:
+        total = "0"
+    return f"""
+    <div style="font-family:sans-serif;text-align:center;padding:30px;background:#0f0f1a;color:white;min-height:100vh;">
+    <img src="{LOGO}" style="width:100px;height:100px;border-radius:20px;">
+    <h1>ECU VAULT - لوحة المدير</h1>
+    <div style="background:#1e1e30;padding:25px;border-radius:20px;max-width:400px;margin:20px auto;">
+    <h2 style="color:#22c55e;">🟢 متواجدين الآن: {now}</h2>
+    <h2>👁️ إجمالي الزوار: {total}</h2>
+    <p style="color:#aaa;">الصفحة بتتحدث كل 5 ثواني</p>
+    </div>
+    <p>الرابط ده ليك انت بس، ما ترسلو لزول</p>
+    <meta http-equiv="refresh" content="5">
+    </div>
+    """
+
 @app.route('/')
 def home():
+    # سجل الزائر - مخفي عن الزبون
+    online_users[request.remote_addr] = time.time()
+    get_visitors()
     return f"""
     <html dir="rtl" lang="ar">
     <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
