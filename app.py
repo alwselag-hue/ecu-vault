@@ -1,5 +1,26 @@
-from flask import Flask
+from flask import Flask, Response, jsonify
 app = Flask(__name__)
+
+@app.route('/manifest.json')
+def manifest():
+    return jsonify({
+        "name": "ECU VAULT",
+        "short_name": "ECU VAULT",
+        "description": "متجر ملفات سوفتوير ECU",
+        "start_url": "/",
+        "display": "standalone",
+        "background_color": "#0f0f1a",
+        "theme_color": "#6d28d9",
+        "icons": [
+            {"src": "https://i.ibb.co/mCmm2sVv/IMG-20261211-WA6724.jpg", "sizes": "512x512", "type": "image/jpeg", "purpose": "any"},
+            {"src": "https://i.ibb.co/mCmm2sVv/IMG-20261211-WA6724.jpg", "sizes": "192x192", "type": "image/jpeg", "purpose": "any"}
+        ]
+    })
+
+@app.route('/sw.js')
+def sw():
+    js = "self.addEventListener('install', e=>{self.skipWaiting()}); self.addEventListener('fetch', e=>{e.respondWith(fetch(e.request).catch(()=>caches.match(e.request)))});"
+    return Response(js, mimetype='application/javascript')
 
 @app.route('/')
 def home():
@@ -7,18 +28,25 @@ def home():
     <html dir="rtl" lang="ar">
     <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
     <title>ECU VAULT</title>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#6d28d9">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="ECU VAULT">
+    <link rel="apple-touch-icon" href="https://i.ibb.co/mCmm2sVv/IMG-20261211-WA6724.jpg">
     <style>
     *{box-sizing:border-box}
     body{font-family:sans-serif;background:#0f0f1a;margin:0;color:white;overflow-x:hidden}
     .header{background:linear-gradient(135deg,#6d28d9,#db2777,#f97316);padding:40px 15px 30px 15px;text-align:center;border-bottom-left-radius:30px;border-bottom-right-radius:30px}
     .header h1{margin:10px 0 0 0;font-size:32px}
-    .logo{width:140px;height:140px;border-radius:50%;border:4px solid white;object-fit:cover;box-shadow:0 5px 20px rgba(0,0,0,0.4);background:white}
+    .logo{width:140px;height:140px;border-radius:50%;border:4px solid white;object-fit:cover;background:white}
+    .install{background:#facc15;color:#111;padding:12px;border-radius:15px;margin:15px 12px;text-align:center;font-weight:bold;display:none}
+    .install button{background:#111;color:white;border:none;padding:10px 20px;border-radius:20px;font-weight:bold;margin-top:8px;cursor:pointer}
     .lang button{background:white;border:none;padding:8px 14px;border-radius:20px;margin:3px;font-weight:bold;cursor:pointer}
     .box{background:#1e1e30;max-width:650px;margin:20px 12px;padding:22px 16px;border-radius:25px;border:1px solid #333}
     .box label{display:block;margin:16px 0 6px;font-weight:bold;font-size:16px;text-align:right}
     .box select,.box input{width:100%;padding:13px 12px 13px 38px;border-radius:12px;border:1px solid #444;background:#111;color:white;font-size:15px;text-align:right;direction:rtl;appearance:none;-webkit-appearance:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .box input{padding:13px 12px}
-    .box select{background-image:url("data:image/svg+xml;utf8,[STRIPPED]");background-repeat:no-repeat;background-position:left 10px center}
     .btn{background:linear-gradient(90deg,#0088cc,#00c6ff);color:white;padding:15px 10px;border-radius:25px;display:block;margin-top:18px;font-weight:bold;border:none;width:100%;font-size:17px;cursor:pointer;text-align:center}
     .priceBox{background:#facc15;color:#111;padding:14px 10px;border-radius:15px;text-align:center;font-weight:bold;font-size:20px;margin:18px 0}
     .grid{display:grid;grid-template-columns:1fr;gap:14px;padding:15px 12px;max-width:1100px;margin:auto}
@@ -34,37 +62,20 @@ def home():
     <img src="https://i.ibb.co/mCmm2sVv/IMG-20261211-WA6724.jpg" class="logo">
     <h1>ECU VAULT</h1><p>متجر ملفات سوفتوير ECU<br>السعر حسب نوع الكمبيوتر</p>
     </div>
+    <div class="install" id="installBox">📱 نزل تطبيق ECU VAULT في تلفونك<br><button id="installBtn">📥 تثبيت التطبيق الان</button><br><small style="font-weight:normal;">للايفون: مشاركة - اضافة الى الشاشة الرئيسية</small></div>
     <div class="box">
     <h2 style="text-align:center;margin:0;">📋 اطلب ملفك</h2>
-    <label>1. ماركة العربية - اختارها اول 👇</label>
+    <label>1. ماركة العربية</label>
     <select id="brand" onchange="updateECU()">
-    <option value="hyundai">Hyundai - هيونداي</option>
-    <option value="kia">Kia - كيا</option>
-    <option value="toyota">Toyota - تويوتا</option>
-    <option value="nissan">Nissan - نيسان</option>
-    <option value="mitsubishi">Mitsubishi - ميتسوبيشي</option>
-    <option value="mercedes">Mercedes - مرسيدس</option>
-    <option value="bmw">BMW</option>
-    <option value="honda">Honda - هوندا</option>
-    <option value="isuzu">Isuzu - ايسوزو</option>
-    <option value="byd">BYD</option>
-    <option value="geely">Geely - جيلي</option>
-    <option value="vw">Volkswagen - فولكس</option>
-    <option value="truck">Truck - شاحنة</option>
+    <option value="hyundai">Hyundai - هيونداي</option><option value="kia">Kia - كيا</option><option value="toyota">Toyota - تويوتا</option><option value="nissan">Nissan - نيسان</option><option value="mitsubishi">Mitsubishi - ميتسوبيشي</option><option value="mercedes">Mercedes - مرسيدس</option><option value="bmw">BMW</option><option value="honda">Honda - هوندا</option><option value="isuzu">Isuzu - ايسوزو</option><option value="byd">BYD</option><option value="geely">Geely - جيلي</option><option value="vw">Volkswagen - فولكس</option><option value="truck">Truck - شاحنة</option>
     </select>
-    <label>2. موديل العربية</label>
-    <input id="model" placeholder="مثال: النترا 2018">
-    <label>3. سنة الصنع</label>
-    <select id="year"><option>2024</option><option>2023</option><option>2022</option><option>2021</option><option>2020</option><option>2019</option><option>2018</option><option>2017</option><option>2016</option><option>2015</option><option>2014</option><option>2013</option><option>2012</option><option>2011</option><option>2010</option><option>اقدم</option></select>
-    <label>4. نوع الكمبيوتر ECU - بيتغير حسب الماركة 👇</label>
-    <select id="ecuType" onchange="updatePrice()"></select>
+    <label>2. موديل العربية</label><input id="model" placeholder="مثال: النترا 2018">
+    <label>3. سنة الصنع</label><select id="year"><option>2024</option><option>2023</option><option>2022</option><option>2021</option><option>2020</option><option>2019</option><option>2018</option><option>2017</option><option>2016</option><option>2015</option><option>2014</option><option>2013</option><option>2012</option><option>2011</option><option>2010</option><option>اقدم</option></select>
+    <label>4. نوع الكمبيوتر ECU - بيتغير حسب الماركة</label><select id="ecuType" onchange="updatePrice()"></select>
     <div class="hint" id="ecuHint">هيونداي = كمبيوتر SIM2K</div>
-    <label>5. نوع الملف العايزو</label>
-    <select id="file"><option>Immo Off - ايمو اوف</option><option>DPF Off</option><option>EGR Off</option><option>AdBlue Off</option><option>DTC Off</option><option>Lambda Off</option><option>Stage 1</option><option>Speed Limit Off</option><option>Original Software - اصلي</option></select>
-    <label>6. رقم الكمبيوتر بالكامل</label>
-    <input id="ecu" placeholder="مثال: SIM2K-251 - 39110-2Bxxx">
-    <label>7. مشكلة العربية؟</label>
-    <input id="problem" placeholder="العربية ما بتدور...">
+    <label>5. نوع الملف العايزو</label><select id="file"><option>Immo Off - ايمو اوف</option><option>DPF Off</option><option>EGR Off</option><option>AdBlue Off</option><option>DTC Off</option><option>Lambda Off</option><option>Stage 1</option><option>Speed Limit Off</option><option>Original Software - اصلي</option></select>
+    <label>6. رقم الكمبيوتر بالكامل</label><input id="ecu" placeholder="مثال: SIM2K-251 - 39110-2Bxxx">
+    <label>7. مشكلة العربية؟</label><input id="problem" placeholder="العربية ما بتدور...">
     <div class="priceBox" id="priceBox">💰 السعر: 40 USDT</div>
     <button class="btn" onclick="goTelegram()">ارسل الطلب للتلغرام ✈️</button>
     </div>
@@ -80,6 +91,10 @@ def home():
     <div class="pay"><h2>💳 طريقة الدفع</h2><p>ادفع حسب سعر كمبيوتر عربيتك - USDT TRC20</p><p class="addr">TBuH4Sga3ssPMD5BFyUU6bfWLEQHFs48Yy</p><p>1. انسخ العنوان وادفع<br>2. رسل صورة الدفع في التلغرام<br>3. بنرسل ليك الملف</p></div>
     <a class="float" href="https://t.me/+249963395439">✈️</a>
     <script>
+    var deferredPrompt;
+    window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); deferredPrompt=e; document.getElementById('installBox').style.display='block'; });
+    document.getElementById('installBtn').addEventListener('click', function(){ if(deferredPrompt){ deferredPrompt.prompt(); } else { alert('من قائمة المتصفح اختار: اضافة الى الشاشة الرئيسية / Add to Home Screen'); } });
+    if('serviceWorker' in navigator){ navigator.serviceWorker.register('/sw.js'); }
     var ecuData = {
       hyundai: {hint:'هيونداي = كمبيوتر SIM2K - السعر 40$', list:[['SIM2K-241 / 242 - 40$','40'],['SIM2K-251 / 252 - 40$','40'],['SIM2K-260 / 261 - 40$','40'],['SIM2K-270 / D160 - 40$','40'],['Delphi DCM - ديزل - 30$','30']]},
       kia: {hint:'كيا = كمبيوتر SIM2K - السعر 40$', list:[['SIM2K-241 / 242 - 40$','40'],['SIM2K-251 / 252 - 40$','40'],['SIM2K-260 / 261 - 40$','40'],['SIM2K-270 / D160 - 40$','40'],['Delphi DCM - ديزل - 30$','30']]},
@@ -91,48 +106,4 @@ def home():
       honda: {hint:'هوندا = Denso / Bosch', list:[['Denso - 25$','25'],['Bosch ME17.9 - 30$','30']]},
       isuzu: {hint:'ايسوزو = Denso / Bosch - ديزل', list:[['Denso Diesel - 25$','25'],['Bosch EDC17 - 35$','35']]},
       byd: {hint:'BYD = Bosch / Delphi', list:[['Bosch ME17.9 - 30$','30'],['Delphi - 30$','30']]},
-      geely: {hint:'جيلي = Bosch / Delphi', list:[['Bosch ME17.9 - 30$','30'],['Delphi - 30$','30']]},
-      vw: {hint:'فولكس = Bosch / Continental', list:[['Bosch EDC17 / MED17 - 35$','35'],['Continental SIMOS - 30$','30']]},
-      truck: {hint:'شاحنات = Bosch / Cummins - 40$', list:[['Bosch Truck - 40$','40'],['Cummins - 40$','40'],['Denso Truck - 40$','40']]}
-    };
-    function updateECU(){
-      var brand=document.getElementById('brand').value;
-      var data=ecuData[brand];
-      var sel=document.getElementById('ecuType');
-      sel.innerHTML='';
-      data.list.forEach(function(item){
-        var o=document.createElement('option');
-        o.text=item[0]; o.value=item[1];
-        sel.appendChild(o);
-      });
-      document.getElementById('ecuHint').innerText=data.hint;
-      updatePrice();
-    }
-    function updatePrice(){
-      var p=document.getElementById('ecuType').value;
-      document.getElementById('priceBox').innerText='💰 السعر: ' + p + ' USDT';
-    }
-    function setLang(l){
-      if(l=='ar') document.body.dir='rtl';
-      if(l=='en'||l=='fr') document.body.dir='ltr';
-    }
-    function goTelegram(){
-      var brand=document.getElementById('brand').options[document.getElementById('brand').selectedIndex].text;
-      var model=document.getElementById('model').value;
-      var year=document.getElementById('year').value;
-      var ecuType=document.getElementById('ecuType').options[document.getElementById('ecuType').selectedIndex].text;
-      var price=document.getElementById('ecuType').value;
-      var file=document.getElementById('file').value;
-      var ecu=document.getElementById('ecu').value;
-      var problem=document.getElementById('problem').value;
-      if(!model){alert('اكتب موديل العربية اول');return;}
-      var msg = 'طلب ملف جديد%0A%0A' + 'الماركة: ' + brand + '%0A' + 'الموديل: ' + model + '%0A' + 'السنة: ' + year + '%0A' + 'نوع الكمبيوتر: ' + ecuType + '%0A' + 'السعر: ' + price + ' USDT%0A' + 'نوع الملف: ' + file + '%0A' + 'رقم ECU: ' + ecu + '%0A' + 'المشكلة: ' + problem;
-      window.open('https://t.me/+249963395439?text=' + msg, '_blank');
-    }
-    updateECU();
-    </script>
-    </body></html>
-    """
-
-if __name__ == '__main__':
-    app.run(host='0.0.0.0', port=10000)
+      geely: {hint:'جيلي = Bosch / Delphi', list:[['Bosch ME17.9 - 30$
