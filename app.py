@@ -1,6 +1,8 @@
 from flask import Flask, jsonify, Response
 app = Flask(__name__)
 
+LOGO = "https://i.ibb.co/PZ1ZPN9r/IMG-20261211-WA5208.jpg"
+
 @app.route('/manifest.json')
 def manifest():
     return jsonify({
@@ -10,7 +12,7 @@ def manifest():
         "display": "standalone",
         "background_color": "#0f0f1a",
         "theme_color": "#6d28d9",
-        "icons": [{"src": "https://i.ibb.co/mCmm2sVv/IMG-20261211-WA6724.jpg", "sizes": "512x512", "type": "image/jpeg"}]
+        "icons": [{"src": LOGO, "sizes": "512x512", "type": "image/jpeg"}]
     })
 
 @app.route('/sw.js')
@@ -20,37 +22,37 @@ def sw():
 
 @app.route('/')
 def home():
-    return """
+    return f"""
     <html dir="rtl" lang="ar">
     <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
     <title>ECU VAULT</title>
     <link rel="manifest" href="/manifest.json">
     <meta name="theme-color" content="#6d28d9">
     <style>
-    *{box-sizing:border-box}
-    body{font-family:sans-serif;background:#0f0f1a;margin:0;color:white;overflow-x:hidden}
-    .header{background:linear-gradient(135deg,#6d28d9,#db2777,#f97316);padding:40px 15px 30px 15px;text-align:center;border-bottom-left-radius:30px;border-bottom-right-radius:30px}
-    .header h1{margin:10px 0 0 0;font-size:32px}
-    .logo{width:140px;height:140px;border-radius:50%;border:4px solid white;object-fit:cover;background:white}
-    .install{background:#facc15;color:#111;padding:12px;border-radius:15px;margin:15px 12px;text-align:center;font-weight:bold}
-    .install button{background:#111;color:white;border:none;padding:10px 20px;border-radius:20px;font-weight:bold;margin-top:8px;cursor:pointer}
-    .lang button{background:white;border:none;padding:8px 14px;border-radius:20px;margin:3px;font-weight:bold;cursor:pointer}
-    .box{background:#1e1e30;max-width:650px;margin:20px 12px;padding:22px 16px;border-radius:25px;border:1px solid #333}
-    .box label{display:block;margin:16px 0 6px;font-weight:bold;font-size:16px;text-align:right}
-    .box select,.box input{width:100%;padding:13px 12px;border-radius:12px;border:1px solid #444;background:#111;color:white;font-size:15px;text-align:right;direction:rtl}
-    .btn{background:linear-gradient(90deg,#0088cc,#00c6ff);color:white;padding:15px 10px;border-radius:25px;display:block;margin-top:18px;font-weight:bold;border:none;width:100%;font-size:17px;cursor:pointer}
-    .priceBox{background:#facc15;color:#111;padding:14px 10px;border-radius:15px;text-align:center;font-weight:bold;font-size:20px;margin:18px 0}
-    .grid{display:grid;grid-template-columns:1fr;gap:14px;padding:15px 12px;max-width:1100px;margin:auto}
-    .card{background:#1e1e30;border-radius:20px;padding:18px 12px;text-align:center;border:1px solid #333}
-    .pay{background:#111827;margin:20px 12px;padding:22px 14px;border-radius:25px;text-align:center;border:2px dashed #facc15}
-    .addr{background:#000;padding:12px 8px;border-radius:12px;word-break:break-all;font-weight:bold;color:#4ade80;font-size:14px}
-    .float{position:fixed;bottom:90px;left:12px;background:#0088cc;color:white;width:55px;height:55px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;text-decoration:none;z-index:999}
-    .hint{background:#2a2a45;padding:10px;border-radius:10px;font-size:13px;margin-top:6px;color:#facc15;text-align:center}
+    *{{box-sizing:border-box}}
+    body{{font-family:sans-serif;background:#0f0f1a;margin:0;color:white;overflow-x:hidden}}
+    .header{{background:linear-gradient(135deg,#6d28d9,#db2777,#f97316);padding:40px 15px 30px 15px;text-align:center;border-bottom-left-radius:30px;border-bottom-right-radius:30px}}
+    .header h1{{margin:10px 0 0 0;font-size:32px}}
+    .logo{{width:150px;height:150px;border-radius:25px;border:4px solid white;object-fit:cover;background:white}}
+    .install{{background:#facc15;color:#111;padding:12px;border-radius:15px;margin:15px 12px;text-align:center;font-weight:bold}}
+    .install button{{background:#111;color:white;border:none;padding:10px 20px;border-radius:20px;font-weight:bold;margin-top:8px;cursor:pointer}}
+    .lang button{{background:white;border:none;padding:8px 14px;border-radius:20px;margin:3px;font-weight:bold;cursor:pointer}}
+    .box{{background:#1e1e30;max-width:650px;margin:20px 12px;padding:22px 16px;border-radius:25px;border:1px solid #333}}
+    .box label{{display:block;margin:16px 0 6px;font-weight:bold;font-size:16px;text-align:right}}
+    .box select,.box input{{width:100%;padding:13px 12px;border-radius:12px;border:1px solid #444;background:#111;color:white;font-size:15px;text-align:right;direction:rtl}}
+    .btn{{background:linear-gradient(90deg,#0088cc,#00c6ff);color:white;padding:15px 10px;border-radius:25px;display:block;margin-top:18px;font-weight:bold;border:none;width:100%;font-size:17px;cursor:pointer}}
+    .priceBox{{background:#facc15;color:#111;padding:14px 10px;border-radius:15px;text-align:center;font-weight:bold;font-size:20px;margin:18px 0}}
+    .grid{{display:grid;grid-template-columns:1fr;gap:14px;padding:15px 12px;max-width:1100px;margin:auto}}
+    .card{{background:#1e1e30;border-radius:20px;padding:18px 12px;text-align:center;border:1px solid #333}}
+    .pay{{background:#111827;margin:20px 12px;padding:22px 14px;border-radius:25px;text-align:center;border:2px dashed #facc15}}
+    .addr{{background:#000;padding:12px 8px;border-radius:12px;word-break:break-all;font-weight:bold;color:#4ade80;font-size:14px}}
+    .float{{position:fixed;bottom:90px;left:12px;background:#0088cc;color:white;width:55px;height:55px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;text-decoration:none;z-index:999}}
+    .hint{{background:#2a2a45;padding:10px;border-radius:10px;font-size:13px;margin-top:6px;color:#facc15;text-align:center}}
     </style></head>
     <body>
     <div class="header">
     <div class="lang"><button onclick="setLang('ar')">عربي</button><button onclick="setLang('en')">English</button><button onclick="setLang('fr')">Francais</button></div>
-    <img src="https://i.ibb.co/mCmm2sVv/IMG-20261211-WA6724.jpg" class="logo">
+    <img src="{LOGO}" class="logo">
     <h1>ECU VAULT</h1><p>متجر ملفات سوفتوير ECU<br>السعر حسب نوع الكمبيوتر</p>
     </div>
     <div class="install" id="installBox">نزل تطبيق ECU VAULT في تلفونك<br><button id="installBtn">تثبيت التطبيق الان</button></div>
@@ -83,36 +85,36 @@ def home():
     <a class="float" href="https://t.me/+249963395439">✈️</a>
     <script>
     var deferredPrompt;
-    window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); deferredPrompt=e; });
-    document.getElementById('installBtn').addEventListener('click', function(){ if(deferredPrompt){ deferredPrompt.prompt(); } else { alert('من قائمة المتصفح اختار: اضافة الى الشاشة الرئيسية'); } });
-    if('serviceWorker' in navigator){ navigator.serviceWorker.register('/sw.js'); }
-    var ecuData = {
-      hyundai: {hint:'هيونداي = كمبيوتر SIM2K - السعر 40$', list:[['SIM2K-241 / 242 - 40$','40'],['SIM2K-251 / 252 - 40$','40'],['SIM2K-260 / 261 - 40$','40'],['SIM2K-270 / D160 - 40$','40'],['Delphi DCM - ديزل - 30$','30']]},
-      kia: {hint:'كيا = كمبيوتر SIM2K - السعر 40$', list:[['SIM2K-241 / 242 - 40$','40'],['SIM2K-251 / 252 - 40$','40'],['SIM2K-260 / 261 - 40$','40'],['SIM2K-270 / D160 - 40$','40'],['Delphi DCM - ديزل - 30$','30']]},
-      toyota: {hint:'تويوتا = كمبيوتر Denso - السعر 25$', list:[['Denso Petrol - بنزين - 25$','25'],['Denso Diesel - ديزل - 25$','25'],['Bosch EDC17 - 35$','35']]},
-      nissan: {hint:'نيسان = Denso / Delphi', list:[['Denso - 25$','25'],['Delphi DCM6.2 - 30$','30'],['Bosch EDC17 - 35$','35']]},
-      mitsubishi: {hint:'ميتسوبيشي = MELCO / Denso', list:[['MELCO - 25$','25'],['Denso - 25$','25']]},
-      mercedes: {hint:'مرسيدس = Bosch / Delphi', list:[['Bosch EDC17 / MED17 - 35$','35'],['Bosch EDC16 - 30$','30'],['Delphi DCM - 30$','30']]},
-      bmw: {hint:'BMW = Bosch MED17 / EDC17', list:[['Bosch MED17 - 35$','35'],['Bosch EDC17 - 35$','35']]},
-      honda: {hint:'هوندا = Denso / Bosch', list:[['Denso - 25$','25'],['Bosch ME17.9 - 30$','30']]},
-      isuzu: {hint:'ايسوزو = Denso / Bosch - ديزل', list:[['Denso Diesel - 25$','25'],['Bosch EDC17 - 35$','35']]},
-      byd: {hint:'BYD = Bosch / Delphi', list:[['Bosch ME17.9 - 30$','30'],['Delphi - 30$','30']]},
-      geely: {hint:'جيلي = Bosch / Delphi', list:[['Bosch ME17.9 - 30$','30'],['Delphi - 30$','30']]},
-      vw: {hint:'فولكس = Bosch / Continental', list:[['Bosch EDC17 / MED17 - 35$','35'],['Continental SIMOS - 30$','30']]},
-      truck: {hint:'شاحنات = Bosch / Cummins - 40$', list:[['Bosch Truck - 40$','40'],['Cummins - 40$','40'],['Denso Truck - 40$','40']]}
-    };
-    function updateECU(){
+    window.addEventListener('beforeinstallprompt', function(e){{ e.preventDefault(); deferredPrompt=e; }});
+    document.getElementById('installBtn').addEventListener('click', function(){{ if(deferredPrompt){{ deferredPrompt.prompt(); }} else {{ alert('من قائمة المتصفح اختار: اضافة الى الشاشة الرئيسية'); }} }});
+    if('serviceWorker' in navigator){{ navigator.serviceWorker.register('/sw.js'); }}
+    var ecuData = {{
+      hyundai: {{hint:'هيونداي = كمبيوتر SIM2K - السعر 40$', list:[['SIM2K-241 / 242 - 40$','40'],['SIM2K-251 / 252 - 40$','40'],['SIM2K-260 / 261 - 40$','40'],['SIM2K-270 / D160 - 40$','40'],['Delphi DCM - ديزل - 30$','30']]}},
+      kia: {{hint:'كيا = كمبيوتر SIM2K - السعر 40$', list:[['SIM2K-241 / 242 - 40$','40'],['SIM2K-251 / 252 - 40$','40'],['SIM2K-260 / 261 - 40$','40'],['SIM2K-270 / D160 - 40$','40'],['Delphi DCM - ديزل - 30$','30']]}},
+      toyota: {{hint:'تويوتا = كمبيوتر Denso - السعر 25$', list:[['Denso Petrol - بنزين - 25$','25'],['Denso Diesel - ديزل - 25$','25'],['Bosch EDC17 - 35$','35']]}},
+      nissan: {{hint:'نيسان = Denso / Delphi', list:[['Denso - 25$','25'],['Delphi DCM6.2 - 30$','30'],['Bosch EDC17 - 35$','35']]}},
+      mitsubishi: {{hint:'ميتسوبيشي = MELCO / Denso', list:[['MELCO - 25$','25'],['Denso - 25$','25']]}},
+      mercedes: {{hint:'مرسيدس = Bosch / Delphi', list:[['Bosch EDC17 / MED17 - 35$','35'],['Bosch EDC16 - 30$','30'],['Delphi DCM - 30$','30']]}},
+      bmw: {{hint:'BMW = Bosch MED17 / EDC17', list:[['Bosch MED17 - 35$','35'],['Bosch EDC17 - 35$','35']]}},
+      honda: {{hint:'هوندا = Denso / Bosch', list:[['Denso - 25$','25'],['Bosch ME17.9 - 30$','30']]}},
+      isuzu: {{hint:'ايسوزو = Denso / Bosch - ديزل', list:[['Denso Diesel - 25$','25'],['Bosch EDC17 - 35$','35']]}},
+      byd: {{hint:'BYD = Bosch / Delphi', list:[['Bosch ME17.9 - 30$','30'],['Delphi - 30$','30']]}},
+      geely: {{hint:'جيلي = Bosch / Delphi', list:[['Bosch ME17.9 - 30$','30'],['Delphi - 30$','30']]}},
+      vw: {{hint:'فولكس = Bosch / Continental', list:[['Bosch EDC17 / MED17 - 35$','35'],['Continental SIMOS - 30$','30']]}},
+      truck: {{hint:'شاحنات = Bosch / Cummins - 40$', list:[['Bosch Truck - 40$','40'],['Cummins - 40$','40'],['Denso Truck - 40$','40']]}}
+    }};
+    function updateECU(){{
       var brand=document.getElementById('brand').value;
       var data=ecuData[brand];
       var sel=document.getElementById('ecuType');
       sel.innerHTML='';
-      data.list.forEach(function(item){ var o=document.createElement('option'); o.text=item[0]; o.value=item[1]; sel.appendChild(o); });
+      data.list.forEach(function(item){{ var o=document.createElement('option'); o.text=item[0]; o.value=item[1]; sel.appendChild(o); }});
       document.getElementById('ecuHint').innerText=data.hint;
       updatePrice();
-    }
-    function updatePrice(){ var p=document.getElementById('ecuType').value; document.getElementById('priceBox').innerText='السعر: ' + p + ' USDT'; }
-    function setLang(l){ if(l=='ar') document.body.dir='rtl'; if(l=='en'||l=='fr') document.body.dir='ltr'; }
-    function goTelegram(){
+    }}
+    function updatePrice(){{ var p=document.getElementById('ecuType').value; document.getElementById('priceBox').innerText='السعر: ' + p + ' USDT'; }}
+    function setLang(l){{ if(l=='ar') document.body.dir='rtl'; if(l=='en'||l=='fr') document.body.dir='ltr'; }}
+    function goTelegram(){{
       var brand=document.getElementById('brand').options[document.getElementById('brand').selectedIndex].text;
       var model=document.getElementById('model').value;
       var year=document.getElementById('year').value;
@@ -121,10 +123,10 @@ def home():
       var file=document.getElementById('file').value;
       var ecu=document.getElementById('ecu').value;
       var problem=document.getElementById('problem').value;
-      if(!model){alert('اكتب موديل العربية اول');return;}
+      if(!model){{alert('اكتب موديل العربية اول');return;}}
       var msg = 'طلب ملف جديد%0A%0A' + 'الماركة: ' + brand + '%0A' + 'الموديل: ' + model + '%0A' + 'السنة: ' + year + '%0A' + 'نوع الكمبيوتر: ' + ecuType + '%0A' + 'السعر: ' + price + ' USDT%0A' + 'نوع الملف: ' + file + '%0A' + 'رقم ECU: ' + ecu + '%0A' + 'المشكلة: ' + problem;
       window.open('https://t.me/+249963395439?text=' + msg, '_blank');
-    }
+    }}
     updateECU();
     </script>
     </body></html>
