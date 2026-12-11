@@ -10,8 +10,9 @@ def home():
     <style>
     *{box-sizing:border-box}
     body{font-family:sans-serif;background:#0f0f1a;margin:0;color:white;overflow-x:hidden}
-    .header{background:linear-gradient(135deg,#6d28d9,#db2777,#f97316);padding:50px 15px 30px 15px;text-align:center;border-bottom-left-radius:30px;border-bottom-right-radius:30px}
-    .header h1{margin:10px 0;font-size:32px}
+    .header{background:linear-gradient(135deg,#6d28d9,#db2777,#f97316);padding:40px 15px 30px 15px;text-align:center;border-bottom-left-radius:30px;border-bottom-right-radius:30px}
+    .header h1{margin:10px 0 0 0;font-size:32px}
+    .logo{width:140px;height:140px;border-radius:50%;border:4px solid white;object-fit:cover;box-shadow:0 5px 20px rgba(0,0,0,0.4);background:white}
     .lang button{background:white;border:none;padding:8px 14px;border-radius:20px;margin:3px;font-weight:bold;cursor:pointer}
     .box{background:#1e1e30;max-width:650px;margin:20px 12px;padding:22px 16px;border-radius:25px;border:1px solid #333}
     .box label{display:block;margin:16px 0 6px;font-weight:bold;font-size:16px;text-align:right}
@@ -30,7 +31,8 @@ def home():
     <body>
     <div class="header">
     <div class="lang"><button onclick="setLang('ar')">🇸🇩 عربي</button><button onclick="setLang('en')">🇺🇸 English</button><button onclick="setLang('fr')">🇫🇷 Francais</button></div>
-    <div style="font-size:50px;">💻🔧⚡</div><h1>ECU VAULT</h1><p>متجر ملفات سوفتوير ECU<br>السعر حسب نوع الكمبيوتر</p>
+    <img src="https://i.ibb.co/mCmm2sVv/IMG-20261211-WA6724.jpg" class="logo">
+    <h1>ECU VAULT</h1><p>متجر ملفات سوفتوير ECU<br>السعر حسب نوع الكمبيوتر</p>
     </div>
     <div class="box">
     <h2 style="text-align:center;margin:0;">📋 اطلب ملفك</h2>
